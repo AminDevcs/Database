@@ -66,6 +66,20 @@ app.MapPost("/add/books", (LibraryDatabase db, Book book) =>
     db.Books.Add(book);
     db.SaveChanges();
 });
+app.MapPost("/update/books", (LibraryDatabase db, Book book) =>
+{
+    db.Books.Update(book);
+    db.SaveChanges();
+});
+app.MapPost("/remove/books{id}", (LibraryDatabase db, int id) =>
+{
+    var book = db.Books.Find(id);
+    if (book != null)
+    {
+        db.Books.Remove(book);
+        db.SaveChanges();
+    }
+});
 
 app.MapGet("/members/list", (LibraryDatabase db) =>
 {
@@ -76,14 +90,41 @@ app.MapPost("/add/member", (LibraryDatabase db, Member member) =>
     db.Members.Add(member);
     db.SaveChanges();
 });
+app.MapPost("/update/member", (LibraryDatabase db, Member membe) =>
+{
+    db.Members.Update(membe);
+    db.SaveChanges();
+});
+app.MapPost("/remove/member{id}", (LibraryDatabase db, int id) =>
+{
+    var member = db.Members.Find(id);
+    if (member!=null)
+    {
+        db.Members.Remove(member);
+        db.SaveChanges();
+    }
+});
 app.MapGet("/borrows/list", (LibraryDatabase db) =>
 {
-    return db.Borrows.Include(m=>m.Book).Include(m=>m.Member).ToList();
+    return db.Borrows.Include(m => m.Book).Include(m => m.Member).ToList();
 });
 app.MapPost("/add/borrow", (LibraryDatabase db, Borrow borrow) =>
 {
     db.Borrows.Add(borrow);
     db.SaveChanges();
 });
-
+app.MapPost("/update/borrow", (LibraryDatabase db, Borrow borrow) =>
+{
+    db.Borrows.Update(borrow);
+    db.SaveChanges();
+});
+app.MapPost("/remove/borrow", (LibraryDatabase db, int id) =>
+{
+    var borrow = db.Borrows.Find(id);
+    if (borrow!=null)
+    {
+        db.Borrows.Remove(borrow);
+        db.SaveChanges();
+    }
+});
 app.Run();
